@@ -12,7 +12,7 @@ from torch.utils.data import DataLoader
 
 from models.pointnet2_with_pcld_condition import PointNet2CloudCondition
 from models.diffusion import training_loss
-from dataset import ContactDataset
+from dataset import ContactDataset, build_dataset
 from utils.util import calc_diffusion_hyperparams, set_seed, split_data
 from utils.json_reader import replace_list_with_string_in_a_dict, restore_string_to_list_in_a_dict
 
@@ -36,7 +36,14 @@ def train(
     # get the dataloader
     dataset_config = config["dataset_config"]
     use_language = config["pointnet_config"]["include_language_feature"]
-    dataset = ContactDataset(data_dir=dataset_config['data_dir'], categories=dataset_config['obj_lst'], mode='train', use_language=use_language)
+    dataset_name = config.get("dataset_name", "CMTDIFF")
+    dataset = build_dataset(
+        name=dataset_name,
+        data_dir=dataset_config['data_dir'],
+        categories=dataset_config.get('obj_lst'),
+        mode='train',
+        use_language=use_language,
+    )
     dataloader = DataLoader(dataset, batch_size=dataset_config['batch_size'], shuffle=True, drop_last=True, num_workers=dataset_config['num_workers'])
 
     pointnet_config = config["pointnet_config"]

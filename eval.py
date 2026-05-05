@@ -14,7 +14,7 @@ from utils.util import visualize_cmp_contact, split_data, calc_diffusion_hyperpa
 from models.diffusion import sampling, sampling_ddim, sampling_hybrid
 from utils.json_reader import restore_string_to_list_in_a_dict
 from models.pointnet2_with_pcld_condition import PointNet2CloudCondition
-from dataset import ContactDataset
+from dataset import ContactDataset, build_dataset
 
 
 def evaluate(
@@ -38,7 +38,14 @@ def evaluate(
     # get the dataloader
     dataset_config = config["dataset_config"]
     use_language = config["pointnet_config"]["include_language_feature"]
-    dataset = ContactDataset(data_dir=dataset_config['data_dir'], categories=dataset_config['obj_lst'], mode='testval', use_language=use_language)
+    dataset_name = config.get("dataset_name", "CMTDIFF")
+    dataset = build_dataset(
+        name=dataset_name,
+        data_dir=dataset_config['data_dir'],
+        categories=dataset_config.get('obj_lst'),
+        mode='testval',
+        use_language=use_language,
+    )
     testloader = DataLoader(dataset, batch_size=dataset_config['eval_batch_size'], shuffle=False, drop_last=True, num_workers=dataset_config['num_workers'])
 
     pointnet_config = config["pointnet_config"]

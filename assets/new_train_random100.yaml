@@ -1,0 +1,202 @@
+core/cellphone-9d021614c39c53dabee972a203aaf80:
+- 0.06
+core/pistol-42de9b896d23244fe6fbd395d87e5106:
+- 0.1
+core/pistol-7568ed12e06320b32ee0f9a97b71d505:
+- 0.06
+core/bottle-d9aee510fd5e8afb93fb5c975e8de2b7:
+- 0.06
+core/can-4961c651fdb6b45fa57e04ecfc2d7abd:
+- 0.06
+sem/Telephone-76fe3adde9339e36e86faa3d042d8b31:
+- 0.1
+core/bottle-5566f264a6fa08cd2a68e506fbd6eecf:
+- 0.12
+core/bottle-912a49eeda6cd8c5e3c462ac6e0f506f:
+- 0.08
+core/bottle-e9371d3abbb3bb7265bca0cae1ecfff5:
+- 0.06
+core/jar-1666ce5ced647ed25d878ba9ec3c0d6a:
+- 0.06
+sem/CellPhone-ac0967f9fe8f63f46b2ba76eab0d2b1c:
+- 0.06
+core/cellphone-2fe9e8fd2a7c512ad1f278e1513f3b7:
+- 0.06
+core/remote-81cbe7a64eb030c6c221cf4c35c835e:
+- 0.12
+sem/Piano-a9ae9e2b1e80fed6a519a2fd2539c0b6:
+- 0.08
+core/bottle-3f41aaa42a237fa3c785f06f424b9d06:
+- 0.06
+sem/Bottle-e101cc44ead036294bc79c881a0e818b:
+- 0.06
+sem/Candle-b94fcdffbd1befa57f5e345e9a3e5d44:
+- 0.06
+sem/Bottle-a86d587f38569fdf394a7890920ef7fd:
+- 0.15
+core/pistol-e3619c5b8d8ad37cf4de29b99f103946:
+- 0.1
+sem/Car-da496ba5f90a476a1493b1a3f79fe4c6:
+- 0.08
+- 0.06
+sem/FoodItem-ae2743e3be2111469be802ee7f349717:
+- 0.15
+core/can-3a9041d7aa0b4b9ad9802f6365035049:
+- 0.06
+core/remote-9fcf820f1362798e1c990bbe4403b3a1:
+- 0.12
+core/bottle-9a777a5f3701fb6b940806ade53ef2f:
+- 0.1
+sem/Candle-88afa2933cf484378a8cf1e3e05903e3:
+- 0.1
+core/cellphone-ce0ad218c6b19e76e7eb1b9b386befd:
+- 0.1
+sem/Vase-324c9045843b9470d29670d38a4c9e7e:
+- 0.12
+core/bottle-2f4cf418cb91949d38fc23bb1b265fa7:
+- 0.1
+sem/TapeDispenser-e888f8a58bcc4d0d5ae27c0a612d86c1:
+- 0.06
+core/jar-5bffbd5a0ca14f342f841233486fac2b:
+- 0.06
+sem/ComputerMouse-4ca610046b322197fd93c2ac42357c74:
+- 0.08
+core/remote-d9ca2dcaf1d9d850dc605801df3f66ec:
+- 0.06
+sem/Camera-b22e56fdf18e2eb8968b65a7871de463:
+- 0.06
+core/pistol-a3679104af613021912d826efe946a9f:
+- 0.08
+sem/ToyFigure-2cd9ec4e736d25ed57ecc706f7088340:
+- 0.1
+core/bottle-c5032e4be091aabb36fe7a88df793982:
+- 0.06
+sem/Ship-426dad839f0b0ce8cad9e942409f4e39:
+- 0.06
+core/jar-41fcf346a7b3ceb75337cdc4b758988c:
+- 0.06
+core/bottle-a87fc2164d5bb73b9a6e43b878d5b335:
+- 0.1
+- 0.12
+core/bottle-738033cec99efcf2890766cd24d8fa7b:
+- 0.06
+core/pistol-d0116dcd5bf9b88fea96bfd37cd8bdfb:
+- 0.1
+sem/PersonStanding-6cfe8fd7ccf9134260cd62660d6a2c7d:
+- 0.08
+core/pistol-8cf7c6268ed360c35ca3862a7efa6401:
+- 0.1
+core/bottle-bcacdde81063a5df30612f5c0ef21eb8:
+- 0.06
+sem/Shampoo-2ba1891e2b354b219617cbc6647fc553:
+- 0.12
+core/bottle-6c56bd467b8e6b7912c4d7e462c15a1a:
+- 0.08
+core/mug-a0c78f254b037f88933dc172307a6bb9:
+- 0.08
+core/cellphone-cf0dc63412541764cf9d394118de0d0:
+- 0.1
+sem/TableClock-667f4b67f95790b975ffe5b08493cffc:
+- 0.08
+core/bottle-935b737dca29fbf4ef026123226f5519:
+- 0.08
+sem/CellPhone-365d20ea3f3ba642846fa729d90e125:
+- 0.12
+sem/PillBottle-c02a6e68b14b86f2b4f9bce692e6278d:
+- 0.06
+sem/Clock-5924dd5aeb057e576ef2faffa907bc32:
+- 0.06
+core/cellphone-271421566061988a93d9d97ff82834ba:
+- 0.06
+sem/Gun-370251fb9ab3240a2a23d93958262ccc:
+- 0.06
+core/bottle-f35f3a1ce31850e8b9ca8a85614dd727:
+- 0.1
+sem/MilkCarton-64018b545e9088303dd0d6160c4dfd18:
+- 0.06
+core/bottle-7446fa250adf49c5e7ef9fff09638f8e:
+- 0.08
+sem/DrinkingUtensil-d75af64aa166c24eacbe2257d0988c9c:
+- 0.06
+core/bottle-48202d357e79315e45891653421dc140:
+- 0.06
+sem/Candle-e045c2ee95aa4a6730c65e6f579cf287:
+- 0.08
+sem/Telephone-1be8addaf7585689216c1a3231f5bcb1:
+- 0.06
+core/can-540cb2a72840ec1130612f5c0ef21eb8:
+- 0.06
+core/bottle-ff13595434879bba557ef92e2fa0ccb2:
+- 0.1
+sem/Fruit-7d78e217e0ba160fe2b248b8bb97d290:
+- 0.1
+sem/Bottle-c5e425b9b1f4f42b6d7d15cb5e1928e:
+- 0.1
+sem/ToyFigure-394b6bd7d7f7738b488072a798e5d5:
+- 0.08
+sem/Gun-d70e0ff904cd998ec1b55d68d8aea7b7:
+- 0.12
+sem/Bottle-799397068de1ae1c4587d6a85176d7a0:
+- 0.15
+core/jar-a2da2f83adf04371d680196133d8b70f:
+- 0.06
+sem/Flashlight-9b8eef439813d9945322b45f6e8d738b:
+- 0.08
+core/pillow-81f8252de176a440f37af16b2893f1d4:
+- 0.06
+sem/Bird-dbeed75ee99096cf62f6f4c0c94a99e1:
+- 0.08
+core/bottle-e7714b3280fa7f925b2cc658332a8e03:
+- 0.06
+core/bowl-bd2ba805bf1739cdedd852e9640b8d4:
+- 0.06
+sem/Vase-9cabda39008f86316d075d8d4fe1141:
+- 0.1
+sem/Lock-2036b7caa21802ae2a40bb58e14b2f89:
+- 0.12
+sem/DrinkingUtensil-4361d71e2fb5206b3db3d3acce75295:
+- 0.08
+sem/TableClock-24b5dbb43ebc21d351a3cde61844b03f:
+- 0.06
+core/mug-1a1c0a8d4bad82169f0594e65f756cf5:
+- 0.06
+sem/Telephone-26f4aa1be6ff59ecc77d45d65dc3714:
+- 0.08
+core/pillow-84693d928bbec2d18b14db3b83de9ff:
+- 0.1
+sem/Piano-ae8de597d655538f73f08f9d0c287028:
+- 0.1
+sem/CellPhone-6e6d7c2ffadc2fad2fffec7af390883:
+- 0.06
+sem/PersonStanding-b1a1eea9bdd916d0bdf566b587d6b21:
+- 0.1
+core/can-a70947df1f1490c2a81ec39fd9664e9b:
+- 0.06
+core/knife-3fb80a70e65eff5dd65ee87f16099336:
+- 0.1
+core/bowl-292d2dda9923752f3e275dc4ab785b9f:
+- 0.08
+core/pillow-7c94c3ede6a3d3b6d0a29518c983e8c6:
+- 0.06
+sem/DrinkingUtensil-181846dba8cfa3e91fc277ccdec7582:
+- 0.06
+core/jar-9eb7d0643394a33df633d7643fec578c:
+- 0.06
+sem/CerealBox-a61cd12446207107d59ff053d1480d84:
+- 0.08
+sem/RiceCooker-b3bbd60c89f54f1231a50841704a69bf:
+- 0.06
+core/bottle-7984d4980d5b07bceba393d429f71de3:
+- 0.06
+sem/CellPhone-c7c46fd26b992a68399d7a32e765770f:
+- 0.06
+sem/Telephone-1b1969121f2d099b27192dc5dc6ab252:
+- 0.06
+sem/Eraser-15f3b5aaac0a62ddd81f0237e26901c3:
+- 0.08
+core/cellphone-693fba444859fb7d54c65e829609f393:
+- 0.1
+sem/Marker-a5ebdd190b3cc8f125f2fde927e4b52e:
+- 0.12
+sem/Vase-1654250bf1bc5a0131fef20bb2ae787e:
+- 0.1
