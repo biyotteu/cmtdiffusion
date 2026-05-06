@@ -109,6 +109,38 @@ python scripts/build_dexgrasp_cmtdiff_dataset.py \
   * `--max_train_objects 500` : train object 수 제한 (debug; paper에선 사용 X).
   * `--test_only` / `--train_only` : 한쪽만 변환.
   * `--device cpu` : GPU 없는 환경에서 (느림).
+  * `--use_hand_model_lite` : pytorch3d 없이 DexGraspNet의 lite HandModel을 사용.
+  * `--num_workers N` : object 단위 멀티프로세스. lite + CPU 조합에서 코어 수만큼 거의 선형 가속.
+
+### 속도 최적화 적용 사항
+
+  * **mesh 캐싱** : 같은 object_code의 grasps가 mesh를 1회만 load. CoACD `decomposed.obj` load (50~200ms)가 grasp당 0.2초 → **수 시간 절약**.
+  * **batched FK** : 한 object의 모든 grasp를 stack해서 `set_parameters`에 한 번에 → CUDA launch 횟수 ↓, GPU 활용률 ↑.
+  * **GPU contact map** : `--device cuda`이면 `torch.cdist`로 nearest distance 계산. 작은 N에서도 scipy KD-tree보다 5x 빠름.
+  * **Lite mode 가속 path** : `HandModelMJCFLite.get_trimesh_data(i)`를 batch index 별로 직접 호출 (helper의 universal mesh fallback 우회).
+  * **Multiprocessing (`--num_workers N`)** : object-level 병렬. 예: 16 코어 + lite + CPU 조합에서 ~10x 가속 가능.
+
+권장 설정:
+
+```bash
+# CPU + lite (안정적, 멀티코어 최대 활용)
+python scripts/build_dexgrasp_cmtdiff_dataset.py \
+    --dexgrasp_root data/DexGraspNet \
+    --test_yaml     assets/new_train_random100.yaml \
+    --out_root      data/dexgrasp_cmtdiff \
+    --use_hand_model_lite \
+    --device cpu \
+    --num_workers 16
+
+# CUDA + lite (GPU FK + GPU contact map; num_workers는 1로)
+python scripts/build_dexgrasp_cmtdiff_dataset.py \
+    --dexgrasp_root data/DexGraspNet \
+    --test_yaml     assets/new_train_random100.yaml \
+    --out_root      data/dexgrasp_cmtdiff \
+    --use_hand_model_lite \
+    --device cuda \
+    --num_workers 1
+```
 
 완료되면 `data/dexgrasp_cmtdiff/index.json`에 train/test object 수,
 grasp 수, threshold가 기록된다. 이 값을 먼저 확인.

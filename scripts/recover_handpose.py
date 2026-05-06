@@ -112,10 +112,10 @@ class HandPoseRecoverer:
         self.config = config or RecoveryConfig()
         self.device = getattr(hand_model, "device", "cuda")
 
-        # Joint name list (ShadowHand DoFs)
-        if not hasattr(hand_model, "joint_names"):
-            raise AttributeError("HandModel is missing 'joint_names'.")
-        self.joint_names = list(hand_model.joint_names)
+        # Joint name list (ShadowHand DoFs) — works for both full HandModel
+        # and HandModelMJCFLite (the latter exposes them through the chain).
+        from scripts.dexgrasp_utils import get_joint_names
+        self.joint_names = get_joint_names(hand_model)
         self.n_dofs = len(self.joint_names)
 
         # Joint limits (lower/upper) – best-effort discovery
@@ -152,10 +152,14 @@ class HandPoseRecoverer:
     # ------------------------------------------------------------------
     def _fk_surface_points(self, hand_pose: torch.Tensor) -> torch.Tensor:
         """Run HandModel FK; return surface points ``(B, Ns, 3)``."""
+        from scripts.dexgrasp_utils import get_hand_surface_points
         if hand_pose.dim() == 1:
             hand_pose = hand_pose.unsqueeze(0)
         self.hand_model.set_parameters(hand_pose)
-        return self.hand_model.get_surface_points()
+        sp = get_hand_surface_points(self.hand_model)
+        if sp.dim() == 2:                # (N, 3) -> (1, N, 3)
+            sp = sp.unsqueeze(0)
+        return sp
 
     def _hand_into_object_penalty(
         self,

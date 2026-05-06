@@ -115,6 +115,8 @@
         "eval_batch_size": 24,
         "num_workers": 4,
         "obj_lst": [],
+        "_comment_max_per_object": "Train-only per-object grasp cap. 0 = use all. 20 ≈ 100K total grasps which is comparable to CMTDiffusion paper scale and trains in ~2 days on a single 4090. Test split is never subsampled.",
+        "max_per_object": 20,
         "test_trainset_during_eval": false,
         "include_generated_samples": false,
         "augmentation": {

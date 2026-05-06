@@ -127,6 +127,8 @@ def main() -> None:
                         help="Warm-up batches before timing kicks in (CUDA timing best practice).")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--use_hand_model_lite", action="store_true",
+                        help="Use DexGraspNet's pytorch3d-free hand_model_lite for FK/recovery.")
 
     args = parser.parse_args()
     set_seed(args.seed)
@@ -171,8 +173,12 @@ def main() -> None:
         net.load_state_dict(state)
 
     # ---- HandModel + recoverer ----
-    print("[eval] loading DexGraspNet HandModel...")
-    hand_model = load_hand_model(args.dexgrasp_root, device=args.device)
+    print(f"[eval] loading DexGraspNet HandModel "
+          f"({'LITE — pytorch3d-free' if args.use_hand_model_lite else 'full'})...")
+    hand_model = load_hand_model(
+        args.dexgrasp_root, device=args.device,
+        use_lite=args.use_hand_model_lite,
+    )
     rec_cfg = RecoveryConfig(
         n_steps=args.n_recover_steps,
         lr=args.recover_lr,

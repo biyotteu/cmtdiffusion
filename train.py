@@ -43,6 +43,7 @@ def train(
         categories=dataset_config.get('obj_lst'),
         mode='train',
         use_language=use_language,
+        max_per_object=int(dataset_config.get('max_per_object', 0)),
     )
     dataloader = DataLoader(dataset, batch_size=dataset_config['batch_size'], shuffle=True, drop_last=True, num_workers=dataset_config['num_workers'])
 

@@ -2,10 +2,10 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import os
-try:
-    import pickle5 as pkl  # legacy CMTDiffusion env
-except ImportError:
-    import pickle as pkl
+# Use stdlib pickle. Python 3.8+ has protocol 5 built-in, and importing
+# pickle5 on Python 3.10 causes a UnpicklingError class-identity mismatch in
+# multiprocessing IPC ("Can't pickle <class '_pickle.UnpicklingError'>").
+import pickle as pkl
 import re
 from tqdm import tqdm
 import json
@@ -196,6 +196,7 @@ class DexGraspCMTDataset(torch.utils.data.Dataset):
         use_language: bool = False,
         template_mode: str = "same_object",   # {'same_object', 'self'}
         seed: int = 42,
+        max_per_object: int = 0,         # 0 = no cap; only applied to TRAIN split
     ):
         if mode in ("test", "testval", "val"):
             split = "test"
@@ -256,6 +257,25 @@ class DexGraspCMTDataset(torch.utils.data.Dataset):
                 self._items = keep
                 self._by_obj = keep_by_obj
 
+        # Per-object subsample (training only — keep eval untouched for fair metrics).
+        n_full = len(self._items)
+        if split == "train" and max_per_object and max_per_object > 0:
+            sub_rng = random.Random(seed + 0xC0FFEE)
+            sampled_items = []
+            sampled_by_obj = {}
+            for code in sorted(self._by_obj.keys()):
+                paths = list(self._by_obj[code])
+                if len(paths) > max_per_object:
+                    paths = sub_rng.sample(paths, max_per_object)
+                paths.sort()
+                sampled_by_obj[code] = paths
+                for p in paths:
+                    sampled_items.append((p, code))
+            self._items = sampled_items
+            self._by_obj = sampled_by_obj
+            print(f"[DexGraspCMT] subsampled to ≤{max_per_object} grasps/object "
+                  f"({n_full} → {len(self._items)}, seed={seed + 0xC0FFEE})")
+
         self.len = len(self._items)
         print(f"[DexGraspCMT] split={split} mode={mode}: "
               f"{self.len} grasps from {len(self._by_obj)} objects "
@@ -300,21 +320,44 @@ class DexGraspCMTDataset(torch.utils.data.Dataset):
 
     # ------------------------------------------------------------------
     def __getitem__(self, idx):
-        target_path, obj_code = self._items[idx]
-        info = self._load_pkl(target_path)
-
-        obj_contact = self._to_obj_contact(info)                # (N, 4)
-        obj_vn = np.asarray(info["obj_vn"], dtype=np.float32)   # (N, 3)
-
-        template_path = self._select_template_path(idx, obj_code, target_path)
-        if template_path == target_path:
-            template_info = info
+        # Robust loader — if a pkl is corrupt, fall through to the next sample
+        # rather than raising a pickle.UnpicklingError that the multiprocessing
+        # IPC may struggle to serialize back to the main process.
+        last_err = None
+        n = len(self._items)
+        for offset in range(n):
+            j = (idx + offset) % n
+            target_path, obj_code = self._items[j]
+            try:
+                info = self._load_pkl(target_path)
+                obj_contact = self._to_obj_contact(info)                # (N, 4)
+                obj_vn = np.asarray(info["obj_vn"], dtype=np.float32)   # (N, 3)
+                template_path = self._select_template_path(j, obj_code, target_path)
+                if template_path == target_path:
+                    template_info = info
+                else:
+                    template_info = self._load_pkl(template_path)
+                raw_obj_contact = self._to_obj_contact(template_info)
+                raw_obj_vn = np.asarray(template_info["obj_vn"], dtype=np.float32)
+                break
+            except (EOFError, OSError, ValueError, KeyError,
+                    pkl.UnpicklingError, AttributeError, RuntimeError) as e:
+                last_err = (target_path, repr(e))
+                # Try next index. Don't re-raise loader errors that would
+                # otherwise crash the DataLoader worker (or fail to serialize
+                # back to the main process via multiprocessing IPC).
+                continue
         else:
-            template_info = self._load_pkl(template_path)
-        raw_obj_contact = self._to_obj_contact(template_info)
-        raw_obj_vn = np.asarray(template_info["obj_vn"], dtype=np.float32)
+            raise RuntimeError(
+                f"All {n} samples failed to load. Last error: {last_err}"
+            )
 
-        intent = int(info.get("intent", 1))
+        # DexGraspNet has no intent labels. The model config sets ``num_class=1``
+        # (single dummy class), so the embedding's only valid index is 0.
+        # Earlier versions of this dataset emitted intent=1, which caused a
+        # CUDA "indexSelectLargeIndex ... srcIndex < srcSelectDimSize" assert
+        # in the class-condition embedding lookup. Force 0 here.
+        intent = 0
         re_match_id = info.get("re_match_id", target_path)
         target_obj_id = info.get("obj_id", obj_code)
         raw_obj_id = template_info.get("obj_id", obj_code)
@@ -362,5 +405,6 @@ def build_dataset(name, data_dir, categories=None, mode="train",
             use_language=use_language,
             template_mode=kwargs.get("template_mode", "same_object"),
             seed=kwargs.get("seed", 42),
+            max_per_object=kwargs.get("max_per_object", 0),
         )
     raise ValueError(f"Unknown dataset name: {name}")
